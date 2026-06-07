@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хендімен в Абердині — Handyman in Aberdeen, Scotland</title>
+  <meta name="description" content="Професійний хендімен в Абердині. Шпаклівка, фарбування, збірка меблів, встановлення ролетів, оновлення швів, полиці, дрібний ремонт. Вечори та вихідні." />
+  <meta name="keywords" content="handyman aberdeen, хендімен абердін, ремонт квартири абердін, збірка меблів абердін, фарбування стін абердін" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── CSS VARIABLES ─────────────────────────────────────── */
+    :root {
+      --cream: #faf8f4;
+      --linen: #f0ebe0;
+      --navy: #1a2744;
+      --navy-mid: #243258;
+      --gold: #c9a84c;
+      --gold-light: #e8c97e;
+      --gold-glow: rgba(201,168,76,0.18);
+      --white: #ffffff;
+      --muted: #7a7a6e;
+      --border: rgba(26,39,68,0.1);
+      --shadow-soft: 0 8px 40px rgba(26,39,68,0.10);
+      --shadow-card: 0 4px 24px rgba(26,39,68,0.08);
+      --shadow-hover: 0 16px 56px rgba(26,39,68,0.16);
+      --font-head: 'Unbounded', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    /* ── UTILITIES ─────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    /* ── ANIMATIONS ────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-6px); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── NAVIGATION ────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+    }
+    .nav.scrolled {
+      background: rgba(250,248,244,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(26,39,68,0.08);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo-text { line-height: 1.15; }
+    .nav-logo-main {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo-sub {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px var(--gold-glow);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1100;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2.5px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(250,248,244,0.99);
+      backdrop-filter: blur(16px);
+      padding: 90px 24px 40px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 8px 40px rgba(26,39,68,0.12);
+      transform: translateY(-110%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .mobile-menu.open {
+      transform: translateY(0);
+    }
+    .mobile-menu a {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .nav-cta {
+      margin-top: 12px;
+      justify-content: center;
+      font-size: 16px;
+      padding: 14px 24px;
+    }
+
+    /* ── HERO ──────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+      padding: 100px 0 60px;
+    }
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-watermark {
+      position: absolute;
+      right: -60px;
+      bottom: -40px;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--gold-glow);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.6rem, 5.5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.6s ease 0.25s both;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      box-shadow: var(--shadow-card);
+    }
+    .pill-check { color: var(--gold); font-weight: 900; }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px var(--gold-glow);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--shadow-hover);
+      padding: 32px;
+      position: relative;
+      animation: fadeUp 0.7s ease 0.15s both;
+      border: 1px solid var(--border);
+    }
+    .hero-card-title {
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .services-grid-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .service-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .service-mini:hover {
+      background: var(--linen);
+      transform: translateX(3px);
+    }
+    .service-mini-emoji { font-size: 20px; line-height: 1; }
+    .service-mini-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .hero-avail-badge {
+      position: absolute;
+      bottom: -16px;
+      right: 24px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: floatBadge 3s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    .avail-dot {
+      width: 7px; height: 7px;
+      background: #4cde90;
+      border-radius: 50%;
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    /* ── SERVICES SECTION ──────────────────────────────────── */
+    .services {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--gold);
+      border-radius: 1px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-left: 3px solid var(--gold);
+    }
+    .service-photo {
+      height: 160px;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:nth-child(1) .service-photo { background: linear-gradient(135deg, #e8dfd0 0%, #d4c9b8 40%, #c8baa8 100%); }
+    .service-card:nth-child(2) .service-photo { background: linear-gradient(135deg, #dde4df 0%, #c8d4cd 40%, #b8c8bf 100%); }
+    .service-card:nth-child(3) .service-photo { background: linear-gradient(135deg, #e4dfd5 0%, #d8cfc3 40%, #ccc0b0 100%); }
+    .service-card:nth-child(4) .service-photo { background: linear-gradient(135deg, #dfd9d0 0%, #d0c8bd 40%, #c4b8aa 100%); }
+    .service-card:nth-child(5) .service-photo { background: linear-gradient(135deg, #e0e4df 0%, #d0d8d2 40%, #c0ccca 100%); }
+    .service-card:nth-child(6) .service-photo { background: linear-gradient(135deg, #e4ddd5 0%, #d8d0c8 40%, #ccc4b8 100%); }
+    .service-number {
+      position: absolute;
+      bottom: -16px;
+      right: 12px;
+      font-family: var(--font-head);
+      font-size: 88px;
+      font-weight: 900;
+      color: rgba(26,39,68,0.08);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .service-photo-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-size: 48px;
+      opacity: 0.55;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08));
+    }
+    .service-body { padding: 24px; }
+    .service-title {
+      font-family: var(--font-head);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .service-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .service-desc ul {
+      padding-left: 16px;
+    }
+    .service-desc li { margin-bottom: 3px; }
+    .service-tag {
+      display: inline-block;
+      background: var(--gold-glow);
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── USP SECTION ───────────────────────────────────────── */
+    .usp {
+      background: var(--navy);
+      clip-path: polygon(0 5%, 100% 0%, 100% 100%, 0% 100%);
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .usp::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .usp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-bottom: 64px;
+    }
+    .usp-item {
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .usp-item:hover { transform: translateY(-4px); }
+    .usp-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .usp-item:hover .usp-icon { transform: scale(1.1); }
+    .usp-title {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .usp-desc {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.65;
+    }
+    .usp-quote {
+      text-align: center;
+      position: relative;
+      padding: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .usp-quote::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: Georgia, serif;
+      font-size: 80px;
+      color: rgba(201,168,76,0.15);
+      line-height: 1;
+    }
+    .usp-quote p {
+      font-family: var(--font-body);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ── HOW IT WORKS ──────────────────────────────────────── */
+    .how {
+      background: var(--cream);
+      padding: 100px 0;
+    }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      position: relative;
+      margin-top: 56px;
+    }
+    .steps-row::before {
+      content: '';
+      position: absolute;
+      top: 48px;
+      left: calc(16.67% + 20px);
+      right: calc(16.67% + 20px);
+      height: 2px;
+      background: repeating-linear-gradient(
+        to right,
+        var(--gold) 0px,
+        var(--gold) 8px,
+        transparent 8px,
+        transparent 18px
+      );
+      z-index: 0;
+    }
+    .step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 16px;
+    }
+    .step-number {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .step-circle {
+      width: 64px; height: 64px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 26px;
+      box-shadow: 0 4px 20px var(--gold-glow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .step:hover .step-circle {
+      transform: scale(1.08);
+      box-shadow: 0 8px 32px var(--gold-glow);
+    }
+    .step-title {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .step-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── AVAILABILITY BANNER ───────────────────────────────── */
+    .avail-banner {
+      background: var(--navy-mid);
+      padding: 48px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .avail-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .avail-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .avail-text {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+    }
+    .avail-text span { color: var(--gold-light); }
+
+    /* ── CONTACT SECTION ───────────────────────────────────── */
+    .contact {
+      background: var(--linen);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-hammer {
+      position: absolute;
+      right: -40px;
+      bottom: -60px;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+    .contact-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+    .contact-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 18px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 48px;
+    }
+    .contact-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px var(--gold-glow);
+    }
+    .trust-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .trust-badge span { font-size: 16px; }
+    .trust-divider {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────── */
+    .footer {
+      background: var(--navy);
+      border-top: 2px solid var(--gold);
+      padding: 40px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .footer-logo-main {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--white);
+    }
+    .footer-logo-sub {
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      line-height: 1.6;
+    }
+    .footer-fb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-light);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-fb:hover {
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .usp-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+      .hero-pills { justify-content: center; }
+      .hero-ctas { justify-content: center; }
+      .hero-card { margin-top: 0; }
+      .hero-avail-badge { right: 50%; transform: translateX(50%) translateY(0); bottom: -20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .usp-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .usp { clip-path: polygon(0 2%, 100% 0%, 100% 100%, 0% 100%); padding: 80px 0 60px; }
+      .steps-row { grid-template-columns: 1fr; gap: 32px; }
+      .steps-row::before { display: none; }
+      .avail-inner { flex-direction: column; text-align: center; }
+      .footer-inner { flex-direction: column; text-align: center; gap: 16px; }
+      .trust-badges { gap: 16px; }
+      .trust-divider { display: none; }
+      .hero-watermark { display: none; }
+    }
+    @media (max-width: 480px) {
+      .usp-grid { grid-template-columns: 1fr; }
+      .hero-pills { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══════════════════════════════════════════════ -->
+<header>
+  <nav class="nav" id="mainNav" aria-label="Головна навігація">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="Хендімен в Абердині — на головну">
+          <!-- Logo SVG: house + hammer -->
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#1a2744"/>
+            <path d="M18 7L6 17h3v11h6v-7h6v7h6V17h3L18 7z" fill="#c9a84c" opacity="0.95"/>
+            <rect x="15.5" y="20" width="5" height="8" rx="1" fill="#faf8f4"/>
+            <!-- small hammer -->
+            <rect x="19" y="13" width="7" height="3" rx="1" fill="#e8c97e" transform="rotate(-35 19 13)"/>
+            <rect x="21.5" y="15.5" width="1.5" height="5" rx="0.75" fill="#e8c97e" transform="rotate(-35 21.5 15.5)"/>
+          </svg>
+          <div class="nav-logo-text">
+            <span class="nav-logo-main">ХЕНДІМЕН</span>
+            <span class="nav-logo-sub">В АБЕРДИНІ</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#services">Послуги</a></li>
+          <li><a href="#usp">Переваги</a></li>
+          <li><a href="#how">Як це працює</a></li>
+          <li><a href="#contact">Контакт</a></li>
+        </ul>
+        <a href="https://www.facebook.com/AndreasHandyman" target="_blank" rel="noopener" class="nav-cta" aria-label="Написати у Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          💬 Написати у Facebook
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Відкрити меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Мобільне меню">
+    <a href="#services" class="mobile-link">Послуги</a>
+    <a href="#usp" class="mobile-link">Переваги</a>
+    <a href="#how" class="mobile-link">Як це працює</a>
+    <a href="#contact" class="mobile-link">Контакт</a>
+    <a href="https://www.facebook.com/AndreasHandyman" target="_blank" rel="noopener" class="nav-cta">
+      💬 Написати у Facebook
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- ══ HERO ════════════════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-label="Головний розділ">
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <!-- Watermark illustration -->
+  <div class="hero-watermark" aria-hidden="true">
+    <svg width="520" height="520" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Large hammer -->
+      <rect x="80" y="200" width="200" height="60" rx="12" fill="#1a2744" transform="rotate(-30 80 200)"/>
+      <rect x="220" y="260" width="30" height="180" rx="10" fill="#1a2744" transform="rotate(-30 220 260)"/>
+      <!-- Wrench -->
+      <circle cx="380" cy="130" r="40" stroke="#1a2744" stroke-width="18" fill="none"/>
+      <rect x="388" y="155" width="18" height="140" rx="9" fill="#1a2744" transform="rotate(-35 388 155)"/>
+      <!-- Screwdriver -->
+      <rect x="60" y="360" width="16" height="120" rx="8" fill="#1a2744" transform="rotate(20 60 360)"/>
+      <polygon points="60,476 76,476 68,498" fill="#1a2744" transform="rotate(20 60 360)"/>
+      <rect x="56" y="356" width="24" height="30" rx="4" fill="#1a2744" transform="rotate(20 60 360)"/>
+      <!-- Paintbrush -->
+      <rect x="350" y="300" width="14" height="130" rx="7" fill="#1a2744" transform="rotate(-15 350 300)"/>
+      <rect x="344" y="290" width="26" height="22" rx="6" fill="#1a2744" transform="rotate(-15 350 300)"/>
+      <path d="M348 412 Q358 430 368 412" fill="#1a2744" transform="rotate(-15 350 300)"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span>📍</span> Aberdeen, Scotland
+        </div>
+        <h1 class="hero-title">ХЕНДІМЕН<br/><span>В АБЕРДИНІ</span></h1>
+        <p class="hero-sub">Допоможу з роботами по дому — якісно, акуратно та з увагою до кожної деталі</p>
+        <div class="hero-pills">
+          <span class="pill"><span class="pill-check">✓</span> Акуратно та якісно</span>
+          <span class="pill"><span class="pill-check">✓</span> Увага до деталей</span>
+          <span class="pill"><span class="pill-check">✓</span> Відповідальний підхід</span>
+          <span class="pill"><span class="pill-check">✓</span> Вечори та вихідні</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="https://www.facebook.com/AndreasHandyman" target="_blank" rel="noopener" class="btn-primary" aria-label="Написати зараз у Facebook">
+            💬 Написати зараз
+          </a>
+          <a href="#services" class="btn-ghost">Переглянути послуги →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <p class="hero-card-title">Мої послуги / My Services</p>
+          <div class="services-grid-mini">
+            <div class="service-mini">
+              <span class="service-mini-emoji">🖌️</span>
+              <span class="service-mini-name">Шпаклівка та фарбування</span>
+            </div>
+            <div class="service-mini">
+              <span class="service-mini-emoji">🪑</span>
+              <span class="service-mini-name">Збірка меблів</span>
+            </div>
+            <div class="service-mini">
+              <span class="service-mini-emoji">🪟</span>
+              <span class="service-mini-name">Ролети та жалюзі</span>
+            </div>
+            <div class="service-mini">
+              <span class="service-mini-emoji">🧴</span>
+              <span class="service-mini-name">Оновлення швів</span>
+            </div>
+            <div class="service-mini">
+              <span class="service-mini-emoji">📐</span>
+              <span class="service-mini-name">Встановлення полиць</span>
+            </div>
+            <div class="service-mini">
+              <span class="service-mini-emoji">🔧</span>
+              <span class="service-mini-name">Дрібний ремонт</span>
+            </div>
+          </div>
+          <div class="hero-avail-badge">
+            <span class="avail-dot"></span>
+            Available evenings &amp; weekends
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ═════════════════════════════════════════════════ -->
+<section class="services" id="services" aria-label="Послуги">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Що я роблю</div>
+      <h2 class="section-title">Послуги</h2>
+      <p class="section-sub">Будь-яка робота по дому — від дрібного ремонту до оновлення кімнати</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- Card 1 -->
+      <article class="service-card fade-up">
+        <div class="service-photo">
+          <span class="service-photo-icon">🖌️</span>
+          <span class="service-number">01</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Шпаклівка та фарбування</h3>
+          <div class="service-desc">
+            <ul>
+              <li>Вирівнювання та шпаклювання стін і стель</li>
+              <li>Фарбування у будь-який колір</li>
+              <li>Фарбування дерев'яних поверхонь</li>
+              <li>Підготовка поверхні перед роботою</li>
+            </ul>
+          </div>
+          <span class="service-tag">Стіни · Стелі · Дерево</span>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="service-card fade-up">
+        <div class="service-photo">
+          <span class="service-photo-icon">🪑</span>
+          <span class="service-number">02</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Збірка меблів</h3>
+          <div class="service-desc">
+            <ul>
+              <li>IKEA та інші виробники</li>
+              <li>Будь-яка складність</li>
+              <li>Шафи, ліжка, столи, стелажі</li>
+              <li>Акуратно та за інструкцією</li>
+            </ul>
+          </div>
+          <span class="service-tag">IKEA · Будь-які меблі</span>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="service-card fade-up">
+        <div class="service-photo">
+          <span class="service-photo-icon">🪟</span>
+          <span class="service-number">03</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Встановлення ролетів та жалюзі</h3>
+          <div class="service-desc">
+            <ul>
+              <li>Ролети затемнення (blackout)</li>
+              <li>Горизонтальні та вертикальні жалюзі</li>
+              <li>Рулонні та тканинні ролети</li>
+              <li>Точне встановлення по рівню</li>
+            </ul>
+          </div>
+          <span class="service-tag">Ролети · Жалюзі · Вікна</span>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="service-card fade-up">
+        <div class="service-photo">
+          <span class="service-photo-icon">🧴</span>
+          <span class="service-number">04</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Оновлення швів герметиком</h3>
+          <div class="service-desc">
+            <ul>
+              <li>Видалення старого силікону</li>
+              <li>Нанесення свіжого герметика</li>
+              <li>Ванна, душова кабіна, раковина</li>
+              <li>Кухонна мийка та стільниця</li>
+            </ul>
+          </div>
+          <span class="service-tag">Ванна · Кухня · Санвузол</span>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="service-card fade-up">
+        <div class="service-photo">
+          <span class="service-photo-icon">📐</span>
+          <span class="service-number">05</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Встановлення полиць</h3>
+          <div class="service-desc">
+            <ul>
+              <li>Навісні полиці будь-якого розміру</li>
+              <li>Кронштейни та системи зберігання</li>
+              <li>Полиці у ванній та кухні</li>
+              <li>Надійне кріплення у будь-яку стіну</li>
+            </ul>
+          </div>
+          <span class="service-tag">Полиці · Кронштейни · Стіни</span>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="service-card fade-up">
+        <div class="service-photo">
+          <span class="service-photo-icon">🔧</span>
+          <span class="service-number">06</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Дрібний ремонт</h3>
+          <div class="service-desc">
+            <ul>
+              <li>Підкрутити, підтягнути, відрегулювати</li>
+              <li>Замінити фурнітуру та кріплення</li>
+              <li>Закрити діри у стінах</li>
+              <li>Будь-яке дрібне завдання по дому</li>
+            </ul>
+          </div>
+          <span class="service-tag">Ремонт · Заміна · Регулювання</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ USP / WHY ME ═════════════════════════════════════════════ -->
+<section class="usp" id="usp" aria-label="Переваги">
+  <div class="container">
+    <div class="fade-up" style="text-align:center; margin-bottom: 0;">
+      <div class="section-label" style="color:var(--gold); justify-content:center;">Чому обирають мене</div>
+      <h2 class="section-title" style="color:var(--white); margin-bottom: 56px;">Мої переваги</h2>
+    </div>
+    <div class="usp-grid">
+      <div class="usp-item fade-up">
+        <span class="usp-icon">🏠</span>
+        <h3 class="usp-title">Для вашого комфорту</h3>
+        <p class="usp-desc">Працюю так, щоб ваш дім став затишнішим і зручнішим після кожного візиту</p>
+      </div>
+      <div class="usp-item fade-up">
+        <span class="usp-icon">🔧</span>
+        <h3 class="usp-title">Широкий спектр домашніх послуг</h3>
+        <p class="usp-desc">Від фарбування до збірки меблів — вирішу більшість питань по дому за один приїзд</p>
+      </div>
+      <div class="usp-item fade-up">
+        <span class="usp-icon">✅</span>
+        <h3 class="usp-title">Чистота та порядок</h3>
+        <p class="usp-desc">Після роботи приберу за собою — залишу все акуратно, як до початку, тільки краще</p>
+      </div>
+      <div class="usp-item fade-up">
+        <span class="usp-icon">💬</span>
+        <h3 class="usp-title">Пишіть у приватні для консультації</h3>
+        <p class="usp-desc">Безкоштовна консультація у Facebook Messenger — опишіть завдання, порадю найкраще рішення</p>
+      </div>
+    </div>
+    <div class="usp-quote fade-up">
+      <p>"Допоможу зробити ваш дім затишним та доглянутим!"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ═════════════════════════════════════════════ -->
+<section class="how" id="how" aria-label="Як це працює">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Просто та зручно</div>
+      <h2 class="section-title" style="text-align:center;">Як це працює</h2>
+      <p class="section-sub" style="margin: 0 auto 0; text-align:center;">Три прості кроки — і ваш дім стане кращим</p>
+    </div>
+    <div class="steps-row">
+      <div class="step fade-up">
+        <p class="step-number">Крок 01</p>
+        <div class="step-circle">💬</div>
+        <h3 class="step-title">Напишіть у Facebook Messenger</h3>
+        <p class="step-desc">Знайдіть мене на Facebook — @AndreasHandyman — і надішліть повідомлення. Відповім швидко.</p>
+      </div>
+      <div class="step fade-up">
+        <p class="step-number">Крок 02</p>
+        <div class="step-circle">📋</div>
+        <h3 class="step-title">Опишіть завдання — домовимось про час</h3>
+        <p class="step-desc">Розкажіть що потрібно зробити, домовимось про зручний вечір або вихідний день.</p>
+      </div>
+      <div class="step fade-up">
+        <p class="step-number">Крок 03</p>
+        <div class="step-circle">🏡</div>
+        <h3 class="step-title">Приїду, зроблю акуратно та якісно</h3>
+        <p class="step-desc">Приїду вчасно, зроблю роботу з увагою до деталей, залишу порядок і чистоту.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AVAILABILITY BANNER ══════════════════════════════════════ -->
+<div class="avail-banner" aria-label="Доступність">
+  <div class="container">
+    <div class="avail-inner">
+      <p class="avail-text">
+        🌙 Працюю <span>вечорами та у вихідні</span> — зручно для зайнятих людей
+      </p>
+      <a href="https://www.facebook.com/AndreasHandyman" target="_blank" rel="noopener" class="btn-primary" aria-label="Записатись — написати у Facebook">
+        💬 Записатись зараз
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══════════════════════════════════════════════════ -->
+<section class="contact" id="contact" aria-label="Контакт">
+  <!-- Decorative background hammer -->
+  <div class="contact-hammer" aria-hidden="true">
+    <svg width="480" height="480" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="60" y="180" width="220" height="70" rx="16" fill="#1a2744" transform="rotate(-30 60 180)"/>
+      <rect x="220" y="248" width="34" height="200" rx="12" fill="#1a2744" transform="rotate(-30 220 248)"/>
+      <rect x="60" y="155" width="100" height="42" rx="10" fill="#1a2744" transform="rotate(-30 60 155)"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="contact-inner">
+      <div class="fade-up">
+        <div class="section-label" style="justify-content:center;">Зв'яжіться зі мною</div>
+        <h2 class="contact-title">Маєте завдання?</h2>
+        <p class="contact-sub">Пишіть у приватні повідомлення на Facebook — відповім швидко та порадю найкраще рішення для вашого дому.</p>
+        <a href="https://www.facebook.com/AndreasHandyman" target="_blank" rel="noopener" class="contact-btn" aria-label="Написати на Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          💬 Написати на Facebook
+        </a>
+        <div class="trust-badges">
+          <div class="trust-badge"><span>📍</span> Aberdeen, Scotland</div>
+          <div class="trust-divider"></div>
+          <div class="trust-badge"><span>🕐</span> Вечори та вихідні</div>
+          <div class="trust-divider"></div>
+          <div class="trust-badge"><span>✅</span> Безкоштовна консультація</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══ FOOTER ═══════════════════════════════════════════════════ -->
+<footer class="footer" aria-label="Підвал сайту">
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#" class="footer-logo" aria-label="Хендімен в Абердині — на головну">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#243258"/>
+          <path d="M18 7L6 17h3v11h6v-7h6v7h6V17h3L18 7z" fill="#c9a84c" opacity="0.95"/>
+          <rect x="15.5" y="20" width="5" height="8" rx="1" fill="#faf8f4"/>
+          <rect x="19" y="13" width="7" height="3" rx="1" fill="#e8c97e" transform="rotate(-35 19 13)"/>
+          <rect x="21.5" y="15.5" width="1.5" height="5" rx="0.75" fill="#e8c97e" transform="rotate(-35 21.5 15.5)"/>
+        </svg>
+        <div>
+          <div class="footer-logo-main">ХЕНДІМЕН</div>
+          <div class="footer-logo-sub">В АБЕРДИНІ</div>
+        </div>
+      </a>
+      <p class="footer-copy">
+        © 2025 Хендімен в Абердині<br/>
+        <span style="color:rgba(255,255,255,0.3);">Aberdeen, Scotland, UK</span>
+      </p>
+      <a href="https://www.facebook.com/AndreasHandyman" target="_blank" rel="noopener" class="footer-fb" aria-label="Facebook сторінка Хендімен в Абердині">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        AndreasHandyman
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── NAV SCROLL ─────────────────────────────────────────────
+  const nav = document.getElementById('mainNav');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ── HAMBURGER ──────────────────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.mobile-link, .mobile-menu .nav-cta').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ── INTERSECTION OBSERVER / SCROLL REVEAL ─────────────────
+  const revealEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // stagger children slightly
+        const siblings = entry.target.parentElement.querySelectorAll('.fade-up');
+        let delay = 0;
+        siblings.forEach((el, idx) => {
+          if (el === entry.target) delay = idx * 80;
+        });
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── SMOOTH SCROLL for anchor links ────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
